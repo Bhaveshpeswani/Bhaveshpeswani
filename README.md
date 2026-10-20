@@ -1,32 +1,9 @@
 # Bhavesh Peswani
 
-MSc Software Engineering student at the University of Tartu, Estonia.
+Hi, I'm Bhavesh. I'm studying Software Engineering at the University of Tartu.
 
-I'm currently focused on backend and infrastructure fundamentals:
-Java, Spring Boot, relational databases and production systems.
+I'm working mainly with Java, Spring Boot and PostgreSQL. Lately I've been spending more time on the parts I used to overlook:- testing my code, handling errors properly and understanding why things fail.
 
-Most of my recent work has been around API reliability, transactional
-backend workflows and data processing.
+I use this GitHub to keep track of what I've built and what I've learned while working through it.
 
-## Selected projects
 
-- API Health Monitor - Spring Boot service for scheduled HTTP health
-  checks, incident tracking and availability metrics.
-- FX Transfer API - transactional multi-currency transfer backend using
-  Spring Boot and PostgreSQL.
-- X-Road Property Grounding Agent - Python project working with Estonian
-  e-government data.
-<!--
-**Bhaveshpeswani/Bhaveshpeswani** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
