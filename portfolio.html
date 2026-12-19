@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavesh Peswani | Backend projects</title>
+<meta name="description" content="Try a payout twice, approve a meter reading or change a delivery estimate. Small interactive examples from Bhavesh Peswani's backend projects.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMyNzQ4ZWQiLz48cGF0aCBkPSJNOSA4djI0aDEwYTcgNyAwIDAgMCAwLTE0aC00djhoNGExIDEgMCAwIDAgMC0yaC00Vjh6bTEyIDB2NmgzYTMgMyAwIDAgMSAwIDZoLTF2NmgxYTkgOSAwIDAgMCAwLTE4eiIgZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPgo=">
+<style>
+*{box-sizing:border-box}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#121829;--blue:#2345dd;--rule:#dce0e9;--mute:#515c72;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body,h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--blue)}
+button,input,select{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer;border:0}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #ec7618;outline-offset:3px}
+.wrap{max-width:1216px;width:90%;margin:auto}
+header{border-bottom:1px solid var(--rule)}
+.top,footer,nav,.brand,.bar,.row,.actions,.intro,.numbers{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top{height:76px}
+.top a,.tabs a,.source{text-decoration:none;font-weight:600}
+.brand{font-size:1.14rem;letter-spacing:-.04em;gap:.7rem}
+.top nav{gap:2rem;font-size:.94rem}
+.intro{padding:clamp(2.6rem,5vw,4.4rem) 0 2.4rem;align-items:end}
+.eyebrow,#tech,.bar span,.micro,.caption{font-family:var(--mono);font-size:.81rem}
+.eyebrow{color:var(--blue);margin-bottom:.9rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(3rem,5.6vw,5rem);letter-spacing:-.067em;line-height:1.02}
+.intro>p{line-height:1.55;color:var(--mute);max-width:355px;margin-bottom:.25rem;font-size:1.06rem}
+.tabs{justify-content:start;gap:clamp(1rem,3vw,3rem);border-bottom:1px solid var(--rule);margin-bottom:1.65rem}
+.tabs a{padding:1rem 0;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current],.tabs a:hover{color:var(--blue);border-color:var(--blue)}
+.feature{display:grid;grid-template-columns:44% 56%;background:#f2f5fb;border-radius:20px;overflow:hidden}
+.description{padding:clamp(1.7rem,3.7vw,3.6rem);align-self:center}
+#tech{letter-spacing:.01em;line-height:1.6;color:var(--blue);font-weight:bold}
+h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.065;letter-spacing:-.055em;margin:1.2rem 0}
+#detail,article p{font-size:1.06rem;line-height:1.57;color:#424d62}
+.source,.action{font-size:.96rem;background:#131b30;color:white;display:inline-block;padding:.9rem 1.2rem;border-radius:9px;line-height:1.22;text-align:center}
+.source{margin-top:2rem}
+.source:hover,.action:hover:enabled{background:#1534be;color:white}
+.stage{position:relative;isolation:isolate;display:grid;place-items:center;background:linear-gradient(125deg,#0c238c,#2248f1 55%,#517aff);min-height:440px;padding:2.5rem 1.5rem}
+#waves{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.demo{background:#fff;width:min(100%,410px);padding:1.45rem 1.6rem;border-radius:16px;box-shadow:0 25px 60px #06145866,0 2px 8px #0001}
+.bar{margin-bottom:1.05rem}
+.bar span,.micro{text-transform:uppercase;letter-spacing:.055em;color:var(--mute);font-weight:600}
+.reset{background:none;color:var(--blue);font-weight:600;font-size:.9rem;padding:6px}
+.row{padding:.75rem 0;gap:.5rem;border-top:1px solid var(--rule)}
+.row label{display:flex;gap:.55rem;align-items:center}
+input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--blue)}
+.row b,output,.numbers strong{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.row b{font-size:1rem;color:var(--blue)}
+.big{font-size:2.2rem;letter-spacing:-.045em;font-weight:650;margin-bottom:1rem}
+.big small{font-size:1rem;letter-spacing:0;color:var(--mute);font-weight:500}
+.actions{gap:.6rem;margin-top:1rem}
+.action{background:var(--blue);width:100%;font-weight:600}
+#status{font-size:.91rem;line-height:1.4;margin-top:.92rem;min-height:2.6em;color:#41506b}
+.caption{margin-top:.85rem;color:var(--mute);line-height:1.6}
+input[type=number],select{border:1px solid #aeb9d0;border-radius:7px;padding:.6rem;color:#172341;background:#fff;max-width:100%}
+input[type=number]{width:7.2rem}
+select{width:100%;appearance:none;padding-right:2rem;background:linear-gradient(45deg,transparent 50%,#223 50%) right 16px top 52%/6px 6px no-repeat,linear-gradient(135deg,#223 50%,transparent 50%) right 10px top 52%/6px 6px no-repeat}
+input[type=range]{accent-color:var(--blue);width:100%;margin:1rem 0}
+#reading,.extras{display:grid;grid-template-columns:30% 70%;margin:3.4rem 0}
+h3{font-size:1.65rem;letter-spacing:-.04em}
+#files a{display:grid;grid-template-columns:36% 1fr;gap:.8rem;text-decoration:none;line-height:1.45;padding:1.1rem 0;border-top:1px solid var(--rule)}
+#files a:last-child{border-bottom:1px solid var(--rule)}
+#files strong,article a{color:var(--blue);font-weight:600}
+#files a:hover strong{text-decoration:underline}
+.extras>div{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+article{display:flex;flex-direction:column;align-items:start}
+article p{font-size:1rem;margin:.65rem 0 1.1rem}
+h4{font-size:1.25rem;letter-spacing:-.03em}
+article a{margin-top:auto}
+footer{border-top:1px solid var(--rule);padding:2rem 0;font-size:.94rem}
+.numbers strong{display:block;color:var(--blue);font-size:1.6rem;margin:.4rem 0}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:1rem 0}
+.slots button{padding:.85rem 0;background:#dff6ed;color:#105844;border-radius:6px;font-size:.88rem;font-weight:600}
+.slots .down{background:#ffe1db;color:#982a12}
+.slots .unknown{background:#e9ecf2;color:#464d61}
+.field{margin:1.15rem 0;line-height:1.5}
+@media(max-width:850px){
+.intro{display:block}.intro>p{max-width:540px;margin-top:1rem}.feature{grid-template-columns:1fr}.stage{min-height:340px}.source{margin-top:1rem}.description{padding:2rem}#reading,.extras{grid-template-columns:1fr;gap:1.4rem}.tabs{justify-content:space-between;gap:.6rem}
+}
+@media(max-width:530px){
+.wrap{width:92%}.brand{font-size:1rem;gap:.45rem}.brand img{width:28px;height:28px}.top nav{gap:.7rem;font-size:.88rem}.top{height:62px}.eyebrow{font-size:.74rem}.intro{padding:2rem 0 1rem}h1{font-size:clamp(2.2rem,10vw,3rem)}.intro>p{font-size:1rem}.tabs{flex-wrap:wrap;gap:.25rem;margin-bottom:1.1rem}.tabs a{font-size:.875rem;padding:.8rem 0}.description{padding:1.35rem}#detail{font-size:1rem}h2{margin:.75rem 0}.stage{padding:1.4rem .8rem}.demo{padding:1.1rem}.extras>div,#files a{grid-template-columns:1fr;gap:.6rem}.extras>div{gap:1.6rem}.caption{font-size:.78rem}.bar span{font-size:.75rem}.numbers strong{font-size:1.25rem}.row{font-size:.94rem}#reading,.extras{margin:2.2rem 0}.top{gap:.3rem}.micro{font-size:.75rem}.action{padding:.85rem .6rem}
+}
+
+</style>
+
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#flaketax"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMyNzQ4ZWQiLz48cGF0aCBkPSJNOSA4djI0aDEwYTcgNyAwIDAgMCAwLTE0aC00djhoNGExIDEgMCAwIDAgMC0yaC00Vjh6bTEyIDB2NmgzYTMgMyAwIDAgMSAwIDZoLTF2NmgxYTkgOSAwIDAgMCAwLTE4eiIgZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPgo=" width="34" height="34" alt="">Bhavesh Peswani</a>
+<nav aria-label="Profiles"><a href="https://github.com/Bhaveshpeswani">GitHub</a><a href="https://linkedin.com/in/bhavesh-peswani-a0b2571ab">LinkedIn</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><p class="eyebrow">Software engineering &nbsp; / &nbsp; Tartu, Estonia</p>
+<h1>Backend projects</h1></div>
+<p>I'm Bhavesh, a Software Engineering MSc student at the University of Tartu and TalTech</p>
+</section>
+<nav class="tabs" aria-label="Choose a project">
+<a href="#flaketax">FlakeTax</a><a href="#arvesti">Arvesti</a><a href="#proofline">Proofline</a><a href="#xroad">X-Road</a><a href="#gaplog">Gaplog</a>
+</nav>
+<section class="feature">
+<div class="description">
+<div id="tech"></div>
+<h2 id="question"></h2>
+<p id="detail"></p>
+<a class="source" id="source">View on GitHub</a>
+</div>
+<div class="stage"><svg id="waves" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="demo">
+<div class="bar"><span id="demoTitle"></span><button class="reset" id="reset">Reset</button></div>
+<div id="controls"></div>
+<div role="status" id="status"></div>
+</div>
+</div>
+</section>
+<p class="caption" id="caption"></p>
+<section id="reading"><h3>Inside the code</h3><div id="files"></div></section>
+<section class="extras"><h3>Two small tools</h3><div>
+<article><h4>Metercheck</h4><p>Compare two months of meter readings and flag missing meters, changed units and readings that went backwards</p><a href="data:application/zip;base64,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" download="metercheck.zip">Download Python source</a></article>
+<article><h4>Gaplog</h4><p>Separate a failed health check from a minute when the monitor collected no data</p><a href="data:application/zip;base64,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" download="gaplog.zip">Download Node source</a></article>
+</div></section>
+</main>
+<footer class="wrap"><strong>Bhavesh Peswani</strong><a href="https://github.com/Bhaveshpeswani?tab=repositories">All repositories</a></footer>
+<noscript>Enable JavaScript to try the examples</noscript>
+<script>
+// A probe describes one scheduled minute. Never fill gaps by carrying a state forward.
+function timeline(samples, start, minutes) {
+  const first = Date.parse(start);
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 10080) {
+    throw new RangeError('Choose a window of 1 to 10080 minutes');
+  }
+  if (!Array.isArray(samples) || samples.length > 50000) throw new RangeError('Invalid sample list');
+  const minute = time => {
+    if (typeof time !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:00Z$/.test(time)
+        || !Number.isFinite(Date.parse(time))
+        || new Date(time).toISOString().replace('.000Z', 'Z') !== time) {
+      throw new TypeError('Use a real UTC minute such as 2026-11-01T10:00:00Z');
+    }
+    return (Date.parse(time) - first) / 60000;
+  };
+  minute(start);
+  const states = Array(minutes).fill('unknown');
+  for (const sample of samples) {
+    const index = minute(sample?.at);
+    if (index < 0 || index >= minutes) throw new RangeError('Sample outside the window');
+    if (typeof sample.up !== 'boolean') throw new TypeError('Expected true or false');
+    const state = sample.up ? 'up' : 'down';
+    if (states[index] !== 'unknown' && states[index] !== state) {
+      throw new Error('Conflicting samples at ' + sample.at);
+    }
+    states[index] = state;
+  }
+  const totals = {up: 0, down: 0, unknown: 0};
+  const runs = [];
+  for (const [index, state] of states.entries()) {
+    totals[state]++;
+    if (runs.at(-1)?.state === state) runs.at(-1).minutes++;
+    else runs.push({state, start: new Date(first + index * 60000).toISOString(), minutes: 1});
+  }
+  const observed = totals.up + totals.down;
+  return {totals, runs, coverage: observed / minutes, observedSuccess: observed ? totals.up / observed : null};
+}
+
+const byId = id => document.getElementById(id);
+const controls = byId('controls');
+const status = message => { byId('status').textContent = message; };
+const github = 'https://github.com/Bhaveshpeswani/';
+const projects = {
+  flaketax: {
+    title: 'Challenge payout', tech: 'Java 21 / Spring Boot / PostgreSQL',
+    question: 'What if two people settle the same challenge?',
+    detail: 'Choose the winners of a challenge between three friends who each put in 101 points, then try paying twice',
+    repo: 'flaketax', demo: payout,
+    files: [
+      ['Settlement rules', 'The first request locks the challenge and pays the winners while the next request sees a finished challenge', 'flaketax/src/main/java/com/flaketax/pact/PactService.java'],
+      ['Concurrent requests', 'Two threads try to settle the same challenge and the test checks the winner’s balance', 'flaketax/src/test/java/com/flaketax/PactIT.java']
+    ]
+  },
+  arvesti: {
+    title: 'Cold water / CW12', tech: 'Java 21 / PostgreSQL / TypeScript',
+    question: 'Can a resident fix a reading before billing?',
+    detail: 'Try a reading below 124 as a resident, then correct it and approve it as a manager',
+    repo: 'arvesti', demo: meter,
+    files: [
+      ['Reading rules', 'An approved reading is locked for residents. A manager can correct it with a reason', 'src/main/java/ee/naidu/Readings.java'],
+      ['Workflow tests', 'Follow a reading from submission through approval to a CSV export', 'src/test/java/ee/naidu/WorkflowTest.java']
+    ]
+  },
+  proofline: {
+    title: 'Berlin delivery', tech: 'Node.js / Switch / Mattermost',
+    question: 'What happens when a delivery promise breaks?',
+    detail: 'Approve delivery within two business days, then raise the estimate to see what customers would read',
+    repo: 'proofline-switch', demo: promise,
+    files: [
+      ['Claim checks', 'Each public read compares the approved claims with the latest delivery, stock and returns records', 'engine.mjs'],
+      ['Approval test', 'Follow a request through review, a rejected approval and a successful publication', 'test/http.test.mjs']
+    ]
+  },
+  xroad: {
+    title: 'Field review', tech: 'Python / JSON / MSc thesis',
+    question: 'Can two fields named kood mean different things?',
+    detail: 'One registry code selects a political party in a request and the other describes the party in the response',
+    repo: 'xroad-property-grounding-agent', demo: field,
+    files: [
+      ['Service description', 'Read the request and response fields in the Estonian political party service', 'Äriregister_erakonnaNimekiri_v1.json'],
+      ['Review script', 'See how field paths influence the classification before a human checks potential data sources', 'agent.py']
+    ]
+  },
+  gaplog: {
+    title: 'Twelve minute window', tech: 'JavaScript / Node.js',
+    question: 'Did the service fail or did the monitor miss a check?',
+    detail: 'Select a minute to cycle between success, failure and a missed check, then compare the two rates',
+    demo: gaps,
+    files: [
+      ['Calculation', 'The same JavaScript function groups consecutive minutes in this page and in the command line tool','https://github.com/Bhaveshpeswani/api-health-monitor/blob/main/tools/gaplog/gaplog.mjs'],
+      ['Test cases', 'Get the source and run all 243 combinations of a five minute window','https://github.com/Bhaveshpeswani/api-health-monitor/tree/main/tools/gaplog']
+    ]
+  }
+};
+function render(){
+  const key = Object.hasOwn(projects, location.hash.slice(1)) ? location.hash.slice(1) : 'flaketax';
+  const project = projects[key];
+  document.querySelectorAll('.tabs a').forEach(a => {
+    if(a.hash === '#' + key) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  for(const id of ['question','tech','detail']) byId(id).textContent = project[id];
+  byId('demoTitle').textContent = project.title;
+  const link = byId('source');
+  link.href = project.repo ? github + project.repo : 'https://github.com/Bhaveshpeswani/api-health-monitor/tree/main/tools/gaplog';
+  link.textContent = 'View on GitHub';
+  
+  byId('caption').textContent = project.repo
+    ? 'Browser simulation with sample data / The backend runs separately'
+    : 'Live calculation in your browser / Each minute has one scheduled check';
+  byId('files').replaceChildren();
+  for(const [name, description, path] of project.files){
+    const a = document.createElement('a');
+    a.href = project.repo ? github + project.repo + '/blob/main/' + path : path;
+    const label = document.createElement('strong');
+    label.textContent = name;
+    a.append(label, description);
+    byId('files').append(a);
+  }
+  byId('reset').onclick = project.demo;
+  project.demo();
+}
+
+function payout(){
+  const names = ['Kadi','Erik','Marta'];
+  controls.innerHTML = '<div class="big">303 <small>points in the pot</small></div>' +
+    names.map((name,i) => '<div class="row"><label><input type="checkbox" '+(i===2?'':'checked')+'>'+name+'</label><b></b></div>').join('') +
+    '<div class="actions"><button class="action">Settle challenge</button></div>';
+  const checks = [...controls.querySelectorAll('input')];
+  const button = controls.querySelector('button');
+  let settled = false;
+  function preview(){
+    const winners = checks.filter(input=>input.checked).length;
+    let remainder = winners ? 303 % winners : 0;
+    controls.querySelectorAll('b').forEach((out,i)=>{
+      const share = checks[i].checked ? Math.floor(303/winners) + Number(remainder-- > 0) : 0;
+      out.textContent = (winners ? share : 101) + ' pts';
+    });
+    status(!winners ? 'Nobody qualifies so each player gets 101 points back' : 303 % winners ?
+      'The first winner by account ID gets the extra point' : 'The pot divides evenly among those who qualify');
+  }
+  checks.forEach(input=>input.onchange=preview);
+  button.onclick=()=>{
+    if(settled) return status('Already settled with no new points moved');
+    settled = true;
+    checks.forEach(input=>input.disabled=true);
+    controls.querySelector('.big').innerHTML='0 <small>points left in the pot</small>';
+    button.textContent='Try settling again';
+    status(checks.some(input=>input.checked) ? '303 points paid once, ready for a second request' : '303 points refunded, ready for a second request');
+  };
+  preview();
+}
+
+function meter(){
+  controls.innerHTML = '<div class="big">124 <small>m³ last month</small></div><div class="row"><label for="readingInput">New reading in m³</label><input id="readingInput" type="number" min="0" max="999999999999.999" step="0.001" value="132" required></div><div class="row">Used this month <b></b></div><div class="actions"><button class="action" id="save">Submit</button><button class="action" id="approve" disabled>Approve</button></div>';
+  const input = byId('readingInput');
+  const save = byId('save');
+  const approve = byId('approve');
+  input.oninput=()=>{
+    approve.disabled=true;
+    controls.querySelector('b').textContent='Pending';
+    status('Submit the current value before approval');
+  };
+  save.onclick=()=>{
+    approve.disabled=true;
+    if(!input.reportValidity()) return status('Enter a nonnegative reading with up to three decimal places');
+    if(input.valueAsNumber<124) return status('Correct the low reading before approval');
+    const used = Math.round(input.valueAsNumber*1000)-124000;
+    controls.querySelector('b').textContent=(used/1000)+' m³';
+    save.textContent='Save edit';
+    approve.disabled=false;
+    status('Edit this pending value or approve it as manager');
+  };
+  approve.onclick=()=>{
+    input.disabled=save.disabled=approve.disabled=true;
+    approve.textContent='Approved';
+    status('Locked for the resident, with a reason required for manager corrections');
+  };
+  input.oninput();
+}
+
+function promise(){
+  controls.innerHTML='<div class="big">2 <small>business days promised</small></div><div class="row"><label for="eta">Actual delivery time</label><output for="eta"></output></div><input type="range" id="eta" min="1" max="5" value="2"><div class="row">Customer page <b></b></div><div class="actions"><button class="action">Approve as manager</button></div>';
+  const eta=byId('eta'), button=controls.querySelector('button');
+  let approved=false;
+  function update(){
+    const supported=eta.valueAsNumber<=2;
+    button.disabled=approved||!supported;
+    button.textContent=approved?'Approved':'Approve as manager';
+    controls.querySelector('output').textContent=eta.value+(eta.value==='1'?' day':' days');
+    controls.querySelector('b').textContent=approved?(supported?'Live':'Withheld'):'Unpublished';
+    status(!supported ? 'The current estimate exceeds the promise so the claim stays hidden' :
+      approved?'Estimated delivery to Berlin within 2 business days':'The estimate supports the claim and awaits approval');
+  }
+  eta.oninput=update;
+  button.onclick=()=>{approved=true;update()};
+  update();
+}
+
+function field(){
+  const paths = [
+    ['paring.kood','Request parameter','The caller supplies this code to select a party'],
+    ['keha.kood','Candidate for review','Count distinct party codes in a relevant source for the same reporting period'],
+    ['keha.lehekylgede_arv','Page count','The response size determines the number of pages'],
+    ['keha.liikmed.item.isikukood','Personal identifier','Exclude individual identity codes from public dataset matching']
+  ];
+  controls.innerHTML='<label class="micro" for="path">Property path</label><div class="field"><select id="path">'+paths.map(([key])=>'<option>'+key+'</option>').join('')+'</select></div><div class="row"><strong></strong></div><p class="field"></p>';
+  const path=byId('path');
+  path.onchange=()=>{
+    const [,type,meaning]=paths[path.selectedIndex];
+    controls.querySelector('strong').textContent=type;
+    controls.querySelector('p').textContent=meaning;
+    status('A proposed match still needs a human review');
+  };
+  path.onchange();
+}
+
+function gaps(){
+  const states=['up','up','up','down','unknown','down','up','up','unknown','up','up','up'];
+  const start='2026-11-01T10:00:00Z';
+  controls.innerHTML='<div class="numbers"><div><span class="micro">Coverage</span><strong></strong></div><div><span class="micro">Success rate</span><strong></strong></div></div><div class="slots"></div><small>Up, down or missed</small>';
+  const slots=controls.querySelector('.slots');
+  const cycle={up:'down',down:'unknown',unknown:'up'};
+  states.forEach((_,i)=>{
+    const button=document.createElement('button');
+    button.onclick=()=>{states[i]=cycle[states[i]];update()};
+    slots.append(button);
+  });
+  function update(){
+    const samples=[];
+    states.forEach((state,i)=>{
+      const time='10:'+String(i).padStart(2,'0');
+      const button=slots.children[i];
+      button.className=state;
+      button.textContent=state==='unknown'?'Miss':state==='up'?'Up':'Down';
+      button.setAttribute('aria-label',time+' '+state);
+      if(state!=='unknown') samples.push({at:start.replace('10:00',time),up:state==='up'});
+    });
+    const result=timeline(samples,start,12);
+    const [coverage,success]=controls.querySelectorAll('strong');
+    coverage.textContent=Math.round(result.coverage*100)+'%';
+    success.textContent=result.observedSuccess===null?'No data':Math.round(result.observedSuccess*100)+'%';
+    const {up,down,unknown}=result.totals;
+    status(up+' successful, '+down+' failed and '+unknown+' missed');
+  }
+  update();
+}
+
+for(let i=0;i<48;i++){
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  const y=i*13-125;
+  path.setAttribute('d','M -20 '+y+' C 230 '+(y+30+i*5)+' 355 '+(y-220+i*8)+' 670 '+(y-35+i*4));
+  path.setAttribute('stroke','#c2e4ff');
+  path.setAttribute('stroke-opacity','.33');
+  path.setAttribute('fill','none');
+  byId('waves').append(path);
+}
+window.addEventListener('hashchange', render);
+render();
+
+</script></body></html>
