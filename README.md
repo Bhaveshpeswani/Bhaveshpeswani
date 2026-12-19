@@ -1,27 +1,17 @@
 # Bhavesh Peswani
 
-I study Software Engineering at the University of Tartu and TalTech in Estonia
+I'm a software engineer currently pursuing my master's at the University of Tartu
 
-I work mostly in Java and PostgreSQL, with a particular interest in what happens when two requests arrive at once or a decision needs to be checked later
+I like building things that make everyday life a little easier for people in my community
 
-[Download the interactive portfolio](https://github.com/Bhaveshpeswani/Bhaveshpeswani/archive/refs/heads/main.zip)
+One example is [Arvesti](https://github.com/Bhaveshpeswani/arvesti), a way for residents to submit meter readings and correct mistakes before the monthly bill
 
-Extract the ZIP and open `portfolio.html` in your browser to try settling the same challenge twice
+## Projects
 
-## Selected work
+[FlakeTax](https://github.com/Bhaveshpeswani/flaketax) keeps score when friends take on a challenge together and makes sure the winners get paid in points only once
 
-| Project | A question the code answers |
-| --- | --- |
-| [FlakeTax](https://github.com/Bhaveshpeswani/flaketax) | What stops two requests from paying the same winner twice? |
-| [Arvesti](https://github.com/Bhaveshpeswani/arvesti) | Who can correct a meter reading after approval? |
-| [Proofline](https://github.com/Bhaveshpeswani/proofline-switch) | What happens when a delivery estimate changes after publication? |
+[Proofline](https://github.com/Bhaveshpeswani/proofline-switch) takes a delivery promise off a shop's website when the store can no longer keep it
 
-## Smaller tools
-
-[Metercheck](https://github.com/Bhaveshpeswani/arvesti/tree/main/tools/metercheck) compares two monthly exports and flags changes worth checking before billing
-
-[Gaplog](https://github.com/Bhaveshpeswani/api-health-monitor/tree/main/tools/gaplog) separates failed checks from gaps in monitoring
-
-[Sketch](https://github.com/Bhaveshpeswani/idea-board-sketch) is a drawing board with local saves and a focus timer
+[Sketch](https://github.com/Bhaveshpeswani/idea-board-sketch) is a drawing board for thinking through an idea with a pencil, sticky notes and a timer
 
 [LinkedIn](https://www.linkedin.com/in/bhavesh-peswani-a0b2571ab/)
