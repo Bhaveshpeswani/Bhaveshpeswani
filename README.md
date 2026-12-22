@@ -2,7 +2,7 @@
 
 I'm a software engineer currently pursuing my master's at the University of Tartu
 
-I like building things that make everyday life a little easier for people in my community
+I like building things that make everyday life a little easier
 
 One example is [Arvesti](https://github.com/Bhaveshpeswani/arvesti), a way for residents to submit meter readings and correct mistakes before the monthly bill
 
